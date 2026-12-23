@@ -2,27 +2,51 @@
 Changelog for package rmw_cyclonedds_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-4.1.7 (2026-12-09)
+4.2.4 (2026-12-23)
 ------------------
-* Detach event entities when the waitset is rebuilt (`#621 <https://github.com/ros2/rmw_cyclonedds/issues/621>`_) (`#630 <https://github.com/ros2/rmw_cyclonedds/issues/630>`_)
-  (cherry picked from commit 8750912fcde328b1c51faedd95bad6c97fd82444)
-  Co-authored-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>
-  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* Fix KEEP_ALL history handling in subscription callback (`#584 <https://github.com/ros2/rmw_cyclonedds/issues/584>`_) (`#635 <https://github.com/ros2/rmw_cyclonedds/issues/635>`_)
-  (cherry picked from commit 6b51c41d60fdbf87af6f490f322b1a5baa7bf1f3)
-  Co-authored-by: Tony Najjar <tony.najjar.1997@gmail.com>
-* Contributors: mergify[bot]
+* Initialize sertype type_information/type_mapping (`#644 <https://github.com/ros2/rmw_cyclonedds/issues/644>`_) (`#645 <https://github.com/ros2/rmw_cyclonedds/issues/645>`_)
+  create_sertype() default-initializes sertype_rmw, which left
+  type_information and type_mapping indeterminate. They are only assigned
+  when dynamic_type_register() succeeds, but the sertype is used either
+  way, so a failure of dds_dynamic_type_register(),
+  dds_create_topic_descriptor() or construct_dds_dynamic_type() made the
+  typeid/typemap/typeinfo callbacks deserialize from, and
+  sertype_rmw_free() free, garbage pointers.
+  Initialize both members to {nullptr, 0} and report "no type
+  information" from the callbacks when they are empty, so the entity is
+  created without XTypes type information instead of crashing.
+  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Contributors: Tomoya Fujita
 
-4.1.6 (2026-11-03)
+4.2.3 (2026-11-30)
 ------------------
-* Avoid consuming matched events in count queries (`#607 <https://github.com/ros2/rmw_cyclonedds/issues/607>`_) (`#611 <https://github.com/ros2/rmw_cyclonedds/issues/611>`_)
-* Contributors: mergify[bot]
+* Initialize ArrayValueType::m_is_self_contained (`#646 <https://github.com/ros2/rmw_cyclonedds/issues/646>`_)
+* Make rmw_send_response take a const response (`#640 <https://github.com/ros2/rmw_cyclonedds/issues/640>`_)
+* Add local endpoints to the graph cache synchronously (`#626 <https://github.com/ros2/rmw_cyclonedds/issues/626>`_)
+* Contributors: Michael Carroll, Milan Vukov, Tomoya Fujita
 
-4.1.5 (2026-08-21)
+4.2.2 (2026-11-03)
 ------------------
-* Fix subscription graph cleanup on destruction (`#594 <https://github.com/ros2/rmw_cyclonedds/issues/594>`_) (`#598 <https://github.com/ros2/rmw_cyclonedds/issues/598>`_)
-* Downgrade 'Failed to parse type hash' log from WARN to DEBUG (`#591 <https://github.com/ros2/rmw_cyclonedds/issues/591>`_) (`#595 <https://github.com/ros2/rmw_cyclonedds/issues/595>`_)
-* Contributors: mergify[bot]
+* Set rmw error message on node/domain creation failures (`#624 <https://github.com/ros2/rmw_cyclonedds/issues/624>`_)
+* Detach event entities when the waitset is rebuilt (`#621 <https://github.com/ros2/rmw_cyclonedds/issues/621>`_)
+* Return an empty string instead of nullptr for unknown typesupports (`#615 <https://github.com/ros2/rmw_cyclonedds/issues/615>`_)
+* Avoid consuming matched events in count queries (`#607 <https://github.com/ros2/rmw_cyclonedds/issues/607>`_)
+* Use the SPDX identifier Apache-2.0 in package.xml license tags (`#608 <https://github.com/ros2/rmw_cyclonedds/issues/608>`_)
+* Contributors: Maurice Alexander Purnawan, Michael Carroll
+
+4.2.1 (2026-08-21)
+------------------
+* print rmem warning per-process, and adjust the output filter. (`#602 <https://github.com/ros2/rmw_cyclonedds/issues/602>`_)
+* Warn when system net.core.rmem_max is too low for CycloneDDS (`#590 <https://github.com/ros2/rmw_cyclonedds/issues/590>`_)
+* Fix subscription graph cleanup on destruction (`#594 <https://github.com/ros2/rmw_cyclonedds/issues/594>`_)
+* Downgrade 'Failed to parse type hash' log from WARN to DEBUG (`#591 <https://github.com/ros2/rmw_cyclonedds/issues/591>`_)
+* use C++ 20 in default. (`#588 <https://github.com/ros2/rmw_cyclonedds/issues/588>`_)
+* Fix KEEP_ALL history handling in subscription callback (`#584 <https://github.com/ros2/rmw_cyclonedds/issues/584>`_)
+* Contributors: FAN YUCHEN, Tomoya Fujita, Tony Najjar, Yuchen Fan, ganla
+
+4.2.0 (2026-05-06)
+------------------
 
 4.1.4 (2026-04-14)
 ------------------
