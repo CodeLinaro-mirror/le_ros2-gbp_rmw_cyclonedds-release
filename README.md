@@ -1,3 +1,26 @@
+## rmw_cyclonedds (rolling) - 4.2.4-1
+
+The packages in the `rmw_cyclonedds` repository were released into the `rolling` distro by running `/usr/bin/bloom-release -r rolling -t rolling -y --no-web --override-release-repository-push-url https://github.com/ros2-gbp/rmw_cyclonedds-release.git rmw_cyclonedds` on `Wed, 23 Dec 2026 19:14:32 -0000`
+
+The `rmw_cyclonedds_cpp` package was released.
+
+Version of package(s) in repository `rmw_cyclonedds`:
+
+- upstream repository: https://github.com/ros2/rmw_cyclonedds.git
+- release repository: https://github.com/ros2-gbp/rmw_cyclonedds-release.git
+- rosdistro version: `4.2.3-1`
+- old version: `4.2.3-1`
+- new version: `4.2.4-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## rmw_cyclonedds (lyrical) - 4.1.7-1
 
 The packages in the `rmw_cyclonedds` repository were released into the `lyrical` distro by running `/usr/bin/bloom-release --non-interactive --no-web --ros-distro lyrical rmw_cyclonedds --override-release-repository-push-url https://github.com/ros2-gbp/rmw_cyclonedds-release.git` on `Thu, 10 Dec 2026 02:53:01 -0000`
